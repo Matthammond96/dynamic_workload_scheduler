@@ -21,10 +21,10 @@ nosana.wallet = walletFileContent.startsWith("[")
   : await createWalletFromBase58(walletFileContent);
 console.log("Wallet address:", nosana.wallet?.address?.toString());
 console.log(
-  `SOL balance: ${(await nosana.solana.getBalance()) / 1000000000}`
+  `SOL balance: ${Number(await nosana.solana.getBalance()) / 1000000000}`
 );
 console.log(
-  `NOS balance: ${(await nosana.nos.getBalance())?.toString() ?? "0"}`
+  `NOS balance: ${Number(await nosana.nos.getBalance()) / 1000000}`
 );
 
 async function postJobs(address, path, job_count) {
